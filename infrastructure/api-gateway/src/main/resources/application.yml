@@ -1,0 +1,50 @@
+server:
+  port: "8080"
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: false
+          routes:
+            - id: auth-api
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**,/oauth2/**,/login/oauth2/**
+            - id: asset-api
+              uri: lb://asset-service
+              predicates:
+                - Path=/api/assets/**
+            - id: chatbot-api
+              uri: lb://maintenance-service
+              predicates:
+                - Path=/api/chat/**
+            - id: maintenance-api
+              uri: lb://maintenance-service
+              predicates:
+                - Path=/api/maintenance/**
+            - id: maintenance-ui
+              uri: lb://maintenance-service
+              predicates:
+                - Path=/,/login,/forgot-password,/reset-password,/admin/**,/manager/**,/technician/**,/assets/**,/maintenance/**,/css/**,/js/**,/images/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: "http://localhost:8761/eureka/"
+  instance:
+    instance-id: ${spring.application.name}:${server.port}
+
+management:
+  endpoint:
+    gateway:
+      access: read-only
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

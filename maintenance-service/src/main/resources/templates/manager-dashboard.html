@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3A"><title>Manager dashboard · FORGEOPS</title>
+    <link rel="stylesheet" href="/css/app.css"><script defer src="/js/app.js"></script><script defer src="/js/manager.js"></script></head>
+<body class="app-page manager-page">
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('overview', 'MAINTENANCE MANAGER')}"></aside>
+    <div class="app-main"><header th:replace="~{fragments/nav :: topbar('Maintenance workspace', ${displayName}, 'MAINTENANCE MANAGER')}"></header>
+        <main class="workspace">
+            <section id="overview" class="page-heading">
+                <div><p class="eyebrow"><span class="eyebrow-dot"></span> FACTORY OPERATIONS</p><h1>Maintenance overview</h1><p>Keep assets available, coordinate work, and review technician submissions.</p></div>
+                <a class="button button-primary heading-action" href="#schedule-maintenance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Schedule work</a>
+            </section>
+            <section class="stats-section" aria-label="Factory asset summary">
+                <div class="section-caption"><span>ASSET FLEET</span><span>LIVE SUMMARY</span></div>
+                <div class="grid stats-grid asset-stats">
+                    <article class="card stat-card stat-card-featured"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01"/></svg></div><div class="stat-label">Total machines</div><div class="stat-value" id="totalMachines">—</div><span class="stat-note">Registered in the asset service</span></article>
+                    <article class="card stat-card"><div class="stat-icon stat-icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div><div class="stat-label">Operational</div><div class="stat-value" id="operationalMachines">—</div><span class="stat-note">Available for production</span></article>
+                    <article class="card stat-card"><div class="stat-icon stat-icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 20h18L12 3zM12 9v5m0 3h.01"/></svg></div><div class="stat-label">Under maintenance</div><div class="stat-value" id="underMaintenanceMachines">—</div><span class="stat-note">Currently being serviced</span></article>
+                </div>
+            </section>
+            <section class="stats-section" aria-label="Maintenance summary">
+                <div class="section-caption"><span>MAINTENANCE DELIVERY</span><span>WORK ORDER STATUS</span></div>
+                <div class="grid stats-grid maintenance-stats">
+                    <article class="card stat-card"><div class="stat-label">Total work orders</div><div class="stat-value" id="totalWorkOrders">—</div><span class="stat-note">All recorded work</span></article>
+                    <article class="card stat-card"><div class="stat-label">Open work</div><div class="stat-value" id="openCount">—</div><span class="stat-note">Created or assigned</span></article>
+                    <article class="card stat-card"><div class="stat-label">In progress</div><div class="stat-value" id="progressCount">—</div><span class="stat-note">Being handled in the field</span></article>
+                    <article class="card stat-card"><div class="stat-label">Awaiting review</div><div class="stat-value" id="reviewCount">—</div><span class="stat-note">Ready for your review</span></article>
+                    <article class="card stat-card"><div class="stat-label">Completed work</div><div class="stat-value" id="completedTotal">—</div><span class="stat-note">Approved and completed</span></article>
+                    <article class="card stat-card"><div class="stat-label">Completed this month</div><div class="stat-value" id="completedCount">—</div><span class="stat-note">Month to date</span></article>
+                    <article class="card stat-card stat-card-peach"><div class="stat-label">Upcoming maintenance</div><div class="stat-value" id="upcomingCount">—</div><span class="stat-note">Scheduled from today onward</span></article>
+                </div>
+            </section>
+
+            <section class="grid insight-grid" aria-label="Operations breakdown">
+                <article class="card chart-card"><div class="card-heading-row"><div><p class="eyebrow">ASSET SERVICE</p><h2 class="card-title">Fleet availability</h2></div><span class="chart-total"><strong id="assetMixTotal">—</strong><small>machines</small></span></div><p class="card-subtitle">Current machine status across the registered fleet.</p><div id="assetMixRows" class="mix-list" aria-live="polite"><p class="quiet-note">Loading asset data…</p></div></article>
+                <article class="card chart-card"><div class="card-heading-row"><div><p class="eyebrow">MAINTENANCE SERVICE</p><h2 class="card-title">Work order status</h2></div><span class="chart-total"><strong id="workMixTotal">—</strong><small>work orders</small></span></div><p class="card-subtitle">A live distribution from recorded work orders.</p><div id="workMixRows" class="mix-list" aria-live="polite"><p class="quiet-note">Loading work order data…</p></div></article>
+            </section>
+
+            <section class="grid manager-layout">
+                <div class="grid manager-primary">
+                    <article id="work-orders" class="card table-card"><div class="card-heading-row"><div><p class="eyebrow">MAINTENANCE QUEUE</p><h2 class="card-title">Work orders</h2></div><span class="section-number">01</span></div>
+                        <div class="toolbar"><input id="workSearch" type="search" placeholder="Search machine or work order" aria-label="Search work orders"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>CREATED</option><option>ASSIGNED</option><option>IN_PROGRESS</option><option>SUBMITTED_FOR_REVIEW</option><option>COMPLETED</option><option>CANCELLED</option></select><button id="refreshWorkOrders" class="button button-outline button-small" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5m-3.2-3A7 7 0 0 1 18 7l2 5M4 12l2 5a7 7 0 0 0 12.2-2"/></svg>Refresh</button></div>
+                        <div class="table-wrap"><table><thead><tr><th>Work order</th><th>Machine</th><th>Technician</th><th>Status</th><th>Actions</th></tr></thead><tbody id="workOrdersTable"></tbody></table></div><p id="workOrdersEmpty" class="empty-state hidden">No work orders match this view.</p><p id="workOrdersMessage" class="form-message" role="status" aria-live="polite"></p>
+                    </article>
+                    <article id="asset-directory" class="card table-card"><div class="card-heading-row"><div><p class="eyebrow">ASSET SERVICE</p><h2 class="card-title">Machine directory</h2></div><span class="section-number">02</span></div>
+                        <div class="toolbar"><input id="machineSearch" type="search" placeholder="Search machines" aria-label="Search machines"><select id="machineStatusFilter" aria-label="Filter machines by status"><option value="">All statuses</option><option>OPERATIONAL</option><option>UNDER_MAINTENANCE</option><option>INACTIVE</option></select><button id="refreshMachines" class="button button-outline button-small" type="button">Refresh</button></div>
+                        <div class="table-wrap"><table><thead><tr><th>Machine</th><th>Department</th><th>Status</th><th>Actions</th></tr></thead><tbody id="assetRows"></tbody></table></div><p id="assetsEmpty" class="empty-state hidden">No machines match this view.</p><p id="assetsMessage" class="form-message" role="status" aria-live="polite"></p>
+                    </article>
+                </div>
+                <aside class="grid manager-rail" aria-label="Maintenance tools">
+                    <article class="card form-card"><div class="card-heading-row"><div><p class="eyebrow">ASSET SERVICE</p><h2 id="assetFormTitle" class="card-title">Register a machine</h2></div><span class="section-number">03</span></div><p class="card-subtitle">Machine IDs are assigned automatically.</p>
+                        <form id="assetForm" class="form-grid"><input name="id" type="hidden"><label class="span-two">Machine name<input name="name" required maxlength="160" placeholder="e.g. CNC milling unit"></label><label>Manufacturer<input name="manufacturer" maxlength="160"></label><label>Model number<input name="modelNumber" maxlength="120"></label><label>Serial number<input name="serialNumber" maxlength="200"></label><label>Department<input name="department" required maxlength="120"></label><label class="span-two">Factory location<input name="factoryLocation" required maxlength="180"></label><label>Purchase date<input name="purchaseDate" type="date"></label><label>Installation date<input name="installationDate" type="date"></label><label>Warranty expiry<input name="warrantyExpiryDate" type="date"></label><label class="span-two">Description<textarea name="description" maxlength="4000"></textarea></label><button id="assetSubmitButton" class="button button-primary span-two" type="submit">Register machine</button><button id="cancelAssetEdit" class="button button-outline span-two hidden" type="button">Cancel edit</button></form>
+                        <p id="assetMessage" class="form-message" role="status" aria-live="polite"></p><p class="quiet-note">New machines appear in the work order selector after the AssetChanged event is received.</p>
+                    </article>
+                    <article id="schedule-maintenance" class="card form-card"><div class="card-heading-row"><div><p class="eyebrow">PLAN THE WORK</p><h2 class="card-title">Schedule maintenance</h2></div><span class="section-number">04</span></div><p class="card-subtitle">Create a work order for a machine in the local asset directory.</p>
+                        <form id="workOrderForm" class="form-stack"><label for="machine">Machine</label><select id="machine" required></select><label for="type">Maintenance type</label><select id="type"><option>PREVENTIVE</option><option>CORRECTIVE</option></select><label for="priority">Priority</label><select id="priority"><option>MEDIUM</option><option>LOW</option><option>HIGH</option><option>CRITICAL</option></select><label for="scheduledDate">Scheduled date</label><input id="scheduledDate" type="date"><label for="description">Work description</label><textarea id="description" required minlength="4" maxlength="3000" placeholder="Describe the maintenance needed"></textarea><button class="button button-primary" type="submit">Create work order</button></form><p id="workOrderMessage" class="form-message" role="status" aria-live="polite"></p>
+                    </article>
+                    <article id="activity" class="card activity-card"><div class="card-heading-row"><div><p class="eyebrow">AUDIT TRAIL</p><h2 class="card-title">Recent activity</h2></div><span class="section-number">05</span></div><ul id="recentActivities" class="activity-list"><li class="quiet-note">Loading activity…</li></ul></article>
+                </aside>
+            </section>
+            <dialog id="editWorkOrderDialog" class="work-order-dialog" aria-labelledby="editWorkOrderTitle"><form id="editWorkOrderForm" class="form-stack"><div><p class="eyebrow">WORK ORDER</p><h2 id="editWorkOrderTitle">Edit details</h2></div><input id="editWorkOrderId" type="hidden"><label for="editType">Maintenance type</label><select id="editType"><option>PREVENTIVE</option><option>CORRECTIVE</option></select><label for="editPriority">Priority</label><select id="editPriority"><option>LOW</option><option>MEDIUM</option><option>HIGH</option><option>CRITICAL</option></select><label for="editScheduledDate">Scheduled date</label><input id="editScheduledDate" type="date"><label for="editDescription">Work description</label><textarea id="editDescription" required minlength="4" maxlength="3000"></textarea><div class="row-actions"><button class="button button-outline" id="cancelWorkOrderEdit" type="button">Cancel</button><button class="button button-primary" type="submit">Save changes</button></div><p id="editWorkOrderMessage" class="form-message" role="status" aria-live="polite"></p></form></dialog>
+            <footer class="page-footer"><span>FORGEOPS <span>·</span> Industrial operations workspace</span><span>MAINTENANCE CONTROL</span></footer>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/chatbot :: widget}"></div>
+</body></html>

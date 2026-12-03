@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="widget" class="chatbot-widget" id="forgeopsChatbot">
+    <button class="chatbot-launcher" id="chatbotLauncher" type="button" aria-label="Open FORGEOPS assistant" aria-expanded="false" aria-controls="chatbotPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4.5a2.5 2.5 0 0 1-1-2z"/><path d="M8 8h8M8 11h5"/></svg>
+        <span class="visually-hidden">Ask FORGEOPS</span>
+    </button>
+
+    <section class="chatbot-panel" id="chatbotPanel" role="dialog" aria-labelledby="chatbotTitle" aria-modal="false" hidden>
+        <header class="chatbot-header">
+            <span class="chatbot-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.64 5.64l2.12 2.12m8.48 8.48 2.12 2.12m0-12.72-2.12 2.12m-8.48 8.48-2.12 2.12M9 9h6v6H9z"/></svg></span>
+            <div class="chatbot-heading"><strong id="chatbotTitle">FORGEOPS Assistant</strong><span>Live, read-only workspace help</span></div>
+            <button class="chatbot-icon-button" id="chatbotClear" type="button" aria-label="Clear conversation" title="Clear conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+            <button class="chatbot-icon-button" id="chatbotClose" type="button" aria-label="Minimize assistant" title="Minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        </header>
+
+        <div class="chatbot-messages" id="chatbotMessages" role="log" aria-live="polite" aria-relevant="additions text">
+            <div class="chatbot-welcome" id="chatbotWelcome">
+                <p class="eyebrow">OPERATIONS SUPPORT</p>
+                <p>Ask about assets, schedules, work orders, or how to use FORGEOPS.</p>
+                <div class="chatbot-suggestions" aria-label="Suggested questions">
+                    <button type="button" data-chat-suggestion="Are there any overdue maintenance tasks?">Overdue work</button>
+                    <button type="button" data-chat-suggestion="Summarize my current work.">My current work</button>
+                    <button type="button" data-chat-suggestion="Show assets that require attention.">Asset status</button>
+                </div>
+            </div>
+        </div>
+
+        <form class="chatbot-compose" id="chatbotForm">
+            <label class="visually-hidden" for="chatbotInput">Message FORGEOPS Assistant</label>
+            <textarea id="chatbotInput" name="message" rows="2" maxlength="2000" placeholder="Ask a question…" required></textarea>
+            <button class="chatbot-send" id="chatbotSend" type="submit" aria-label="Send message" title="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8zM7 12h14"/></svg></button>
+            <span class="chatbot-compose-hint">Enter to send · Shift + Enter for a new line</span>
+        </form>
+        <script defer src="/js/chatbot.js"></script>
+    </section>
+</div>
+</body>
+</html>

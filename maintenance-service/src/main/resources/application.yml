@@ -1,0 +1,77 @@
+server:
+  port: "8101"
+
+spring:
+  application:
+    name: maintenance-service
+  datasource:
+    url: "jdbc:postgresql://localhost:5432/forgeops_maintenance"
+    username: "forgeops"
+    password: "${MAINTENANCE_DB_PASSWORD:}"
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: "localhost:9092"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+    consumer:
+      group-id: forgeops-maintenance-service-v1
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  ai:
+    chat:
+      client:
+        tool-calling:
+          enabled: false
+    retry:
+      max-attempts: 1
+    model:
+      chat: ollama
+    ollama:
+      base-url: "${OLLAMA_BASE_URL:http://localhost:11434}"
+      init:
+        pull-model-strategy: never
+      chat:
+        model: "${OLLAMA_CHAT_MODEL:qwen3:1.7b}"
+        temperature: 0.2
+        num-predict: 384
+
+eureka:
+  client:
+    service-url:
+      defaultZone: "http://localhost:8761/eureka/"
+  instance:
+    hostname: localhost
+    instance-id: ${spring.application.name}:${server.port}
+
+forgeops:
+  security:
+    jwt:
+      issuer: forgeops-auth
+      secret: "${JWT_SECRET:}"
+      cookie-name: FORGEOPS_ACCESS
+
+  encryption:
+    aes-key: "${FIELD_ENCRYPTION_KEY:}"
+  kafka:
+    outbox-poll-ms: "1000"
+  ai:
+    enabled: "${FORGEOPS_AI_ENABLED:true}"
+    connect-timeout: "${FORGEOPS_AI_CONNECT_TIMEOUT:3s}"
+    read-timeout: "${FORGEOPS_AI_READ_TIMEOUT:90s}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+

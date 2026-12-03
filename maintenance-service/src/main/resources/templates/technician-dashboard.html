@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3A"><title>Technician dashboard · FORGEOPS</title>
+    <link rel="stylesheet" href="/css/app.css"><script defer src="/js/app.js"></script><script defer src="/js/technician.js"></script></head>
+<body class="app-page technician-page">
+<div class="app-shell">
+    <aside th:replace="~{fragments/nav :: sidebar('overview', 'TECHNICIAN')}"></aside>
+    <div class="app-main"><header th:replace="~{fragments/nav :: topbar('Technician workspace', ${displayName}, 'TECHNICIAN')}"></header>
+        <main class="workspace">
+            <section id="overview" class="page-heading">
+                <div><p class="eyebrow"><span class="eyebrow-dot"></span> FIELD OPERATIONS</p><h1>Technician dashboard</h1><p>Move assigned work forward, record what you did, and submit it for manager review.</p></div>
+                <a class="button button-primary heading-action" href="#assignments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>View assignments</a>
+            </section>
+            <section class="grid stats-grid technician-stats" aria-label="Your work summary">
+                <article class="card stat-card stat-card-featured"><div class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5.5A1.5 1.5 0 0 0 4 6.5v13A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V6.5A1.5 1.5 0 0 0 18.5 5H16M8 3h8v4H8zM8 12h8M8 16h5"/></svg></div><div class="stat-label">Assigned work orders</div><div class="stat-value" id="assignedCount">—</div><span class="stat-note">In your work queue</span></article>
+                <article class="card stat-card"><div class="stat-label">Pending work</div><div class="stat-value" id="pendingCount">—</div><span class="stat-note">Ready to start</span></article>
+                <article class="card stat-card"><div class="stat-label">In progress</div><div class="stat-value" id="progressCount">—</div><span class="stat-note">Active work</span></article>
+                <article class="card stat-card"><div class="stat-label">Submitted for review</div><div class="stat-value" id="reviewCount">—</div><span class="stat-note">Waiting on manager</span></article>
+                <article class="card stat-card stat-card-peach"><div class="stat-label">Completed work</div><div class="stat-value" id="completedCount">—</div><span class="stat-note">Approved work orders</span></article>
+            </section>
+            <section class="grid insight-grid technician-insight" aria-label="Assignment status">
+                <article class="card chart-card"><div class="card-heading-row"><div><p class="eyebrow">YOUR WORKLOAD</p><h2 class="card-title">Assignment status</h2></div><span class="chart-total"><strong id="techMixTotal">—</strong><small>orders</small></span></div><p class="card-subtitle">Current status of the work orders assigned to you.</p><div id="techMixRows" class="mix-list" aria-live="polite"><p class="quiet-note">Loading assignment data…</p></div></article>
+                <article class="card workflow-card"><p class="eyebrow">YOUR WORKFLOW</p><h2 class="card-title">From assignment to review</h2><div class="workflow-steps"><div class="workflow-step"><span>01</span><div><strong>Start the assigned work</strong><p>Open an assignment and begin the job.</p></div></div><div class="workflow-step"><span>02</span><div><strong>Record the work</strong><p>Capture labour, parts, and technician notes.</p></div></div><div class="workflow-step"><span>03</span><div><strong>Submit for review</strong><p>Your manager reviews before completion.</p></div></div></div></article>
+            </section>
+            <section class="grid technician-layout">
+                <article id="assignments" class="card table-card"><div class="card-heading-row"><div><p class="eyebrow">FIELD QUEUE</p><h2 class="card-title">Your work orders</h2></div><span class="section-number">01</span></div><p class="card-subtitle">Start assigned work, inspect machine details, or review its history.</p>
+                    <div class="table-wrap"><table><thead><tr><th>Work order</th><th>Machine</th><th>Schedule</th><th>Status</th><th>Action</th></tr></thead><tbody id="technicianWorkOrders"></tbody></table></div><p id="technicianEmpty" class="empty-state hidden">No work orders are currently assigned to you.</p><p id="technicianMessage" class="form-message" role="status" aria-live="polite"></p>
+                </article>
+                <article id="work-log" class="card form-card"><div class="card-heading-row"><div><p class="eyebrow">MAINTENANCE RECORD</p><h2 class="card-title">Record work performed</h2></div><span class="section-number">02</span></div><p class="card-subtitle">A clear report helps your manager review and close the work order.</p>
+                    <form id="submissionForm" class="form-stack"><label for="workOrderSelect">Work order</label><select id="workOrderSelect" required></select>
+                        <label for="workPerformed">Work performed</label><textarea id="workPerformed" required maxlength="8000" placeholder="Describe the inspection, repair, or maintenance completed"></textarea>
+                        <label for="sparePartsUsed">Spare parts used</label><textarea id="sparePartsUsed" maxlength="5000" placeholder="List parts used, if any"></textarea>
+                        <div class="form-grid"><label>Labour hours<input id="labourHours" type="number" min="0" step="0.25" placeholder="0.0"></label><label>Maintenance cost<input id="maintenanceCost" type="number" min="0" step="0.01" placeholder="0.00"></label></div>
+                        <label for="technicianNotes">Technician notes</label><textarea id="technicianNotes" maxlength="3000" placeholder="Any additional observations"></textarea><button class="button button-primary" type="submit">Submit for review <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </form>
+                </article>
+                <article id="recent-work" class="card activity-card"><div class="card-heading-row"><div><p class="eyebrow">PERSONAL HISTORY</p><h2 class="card-title">Recently completed</h2></div><span class="section-number">03</span></div><ul id="recentCompleted" class="activity-list"><li class="quiet-note">Loading completed work…</li></ul><p class="card-subtitle">Use the history action on a work order to review its full activity.</p></article>
+            </section>
+            <dialog id="machineDetailsDialog" class="work-order-dialog" aria-labelledby="machineDetailsTitle"><div><p class="eyebrow">ASSET DETAILS</p><h2 id="machineDetailsTitle">Machine</h2></div><dl class="machine-details"><dt>Machine ID</dt><dd id="detailMachineId"></dd><dt>Manufacturer / model</dt><dd id="detailMachineModel"></dd><dt>Department</dt><dd id="detailMachineDepartment"></dd><dt>Factory location</dt><dd id="detailMachineLocation"></dd><dt>Status</dt><dd id="detailMachineStatus"></dd><dt>Last maintenance</dt><dd id="detailMachineMaintenance"></dd><dt>Warranty expiry</dt><dd id="detailMachineWarranty"></dd></dl><button id="closeMachineDetails" class="button button-primary" type="button">Close</button></dialog>
+            <footer class="page-footer"><span>FORGEOPS <span>·</span> Industrial operations workspace</span><span>FIELD TEAM</span></footer>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/chatbot :: widget}"></div>
+</body></html>

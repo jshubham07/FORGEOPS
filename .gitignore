@@ -1,0 +1,17 @@
+target/
+.maven-cache/
+.mvn-home/
+.tmp/
+.idea/
+*.iml
+.vscode/
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+*.hprof
+.mvn/wrapper/maven-wrapper.jar
+local-env.ps1
+/docs/
+/AGENTS.md

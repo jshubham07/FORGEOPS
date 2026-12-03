@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(active, role)" class="sidebar" id="appSidebar" aria-label="Primary navigation">
+    <div class="sidebar-brand-row">
+        <a class="brand" href="/" aria-label="FORGEOPS home">
+            <span class="brand-mark">F</span><span class="brand-name">FORGEOPS</span>
+        </a>
+        <span class="brand-edition">OPERATIONS</span>
+    </div>
+
+    <div class="sidebar-section-label">WORKSPACE</div>
+    <nav class="side-nav">
+        <div th:if="${role == 'ADMIN'}" class="nav-group">
+            <a class="nav-link" th:classappend="${active == 'overview'} ? ' is-active' : ''" href="#overview">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="9.5" width="7" height="11" rx="1.5"/><rect x="3.5" y="12.5" width="7" height="8" rx="1.5"/></svg>
+                <span>Overview</span>
+            </a>
+            <a class="nav-link" th:classappend="${active == 'accounts'} ? ' is-active' : ''" href="#accounts">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.2a6 6 0 0 1 12 0V20M17 5.5a3.5 3.5 0 0 1 0 6.8M18 15a4.5 4.5 0 0 1 3 4.3V20"/></svg>
+                <span>Access &amp; people</span>
+            </a>
+        </div>
+        <div th:if="${role == 'MAINTENANCE MANAGER'}" class="nav-group">
+            <a class="nav-link" th:classappend="${active == 'overview'} ? ' is-active' : ''" href="#overview">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="9.5" width="7" height="11" rx="1.5"/><rect x="3.5" y="12.5" width="7" height="8" rx="1.5"/></svg>
+                <span>Overview</span>
+            </a>
+            <a class="nav-link" th:classappend="${active == 'assets'} ? ' is-active' : ''" href="#asset-directory">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01"/></svg>
+                <span>Asset registry</span>
+            </a>
+            <a class="nav-link" th:classappend="${active == 'work'} ? ' is-active' : ''" href="#work-orders">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5.5A1.5 1.5 0 0 0 4 6.5v13A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V6.5A1.5 1.5 0 0 0 18.5 5H16M8 3h8v4H8zM8 12h8M8 16h5"/></svg>
+                <span>Work orders</span>
+            </a>
+            <a class="nav-link" th:classappend="${active == 'activity'} ? ' is-active' : ''" href="#activity">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.2-6 4.2 12 2.2-6H21"/></svg>
+                <span>Activity log</span>
+            </a>
+        </div>
+        <div th:if="${role == 'TECHNICIAN'}" class="nav-group">
+            <a class="nav-link" th:classappend="${active == 'overview'} ? ' is-active' : ''" href="#overview">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="9.5" width="7" height="11" rx="1.5"/><rect x="3.5" y="12.5" width="7" height="8" rx="1.5"/></svg>
+                <span>Overview</span>
+            </a>
+            <a class="nav-link" th:classappend="${active == 'assignments'} ? ' is-active' : ''" href="#assignments">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5.5A1.5 1.5 0 0 0 4 6.5v13A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V6.5A1.5 1.5 0 0 0 18.5 5H16M8 3h8v4H8zM8 12h8M8 16h5"/></svg>
+                <span>My assignments</span>
+            </a>
+            <a class="nav-link" th:classappend="${active == 'report'} ? ' is-active' : ''" href="#work-log">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9l6 3M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5"/></svg>
+                <span>Work log</span>
+            </a>
+            <a class="nav-link" th:classappend="${active == 'history'} ? ' is-active' : ''" href="#recent-work">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h8"/></svg>
+                <span>Recent work</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="sidebar-foot">
+        <span class="service-orb" aria-hidden="true"><span></span></span>
+        <div><strong>Operations network</strong><span>Connected workspace</span></div>
+    </div>
+</aside>
+
+<header th:fragment="topbar(title, displayName, role)" class="topbar">
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="appSidebar" aria-expanded="false" data-menu-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="topbar-context"><span class="breadcrumb">FORGEOPS <span>/</span></span><span class="topbar-title" th:text="${title}">Workspace</span></div>
+    <div class="user-menu">
+        <span class="user-avatar" aria-hidden="true">F</span>
+        <span class="user-details"><span class="user-name" th:text="${displayName}">User</span><span class="role-pill" th:text="${role}">Role</span></span>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <button class="button button-quiet" type="button" data-logout>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg><span>Sign out</span>
+        </button>
+    </div>
+</header>
+</body>
+</html>
