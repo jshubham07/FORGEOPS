@@ -40,5 +40,4 @@ if ($Port)
     $arguments += "--server.port=$Port"
 }
 
-Write-Host "Starting $Service with the values hardcoded in application.yml. Keep this terminal open; press Ctrl+C to stop it."
 & java @arguments
